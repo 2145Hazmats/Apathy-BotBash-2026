@@ -220,14 +220,14 @@ public class RobotContainer {
     // ------------------------------------------------------------------------------------------------------------
 
     // Slow Mode
-    P1Controller.rightBumper().whileTrue(
-        DriveCommands.joystickDrive(
-            m_drive,
-            () -> (-P1Controller.getLeftY() * 0.5),
-            () -> (-P1Controller.getLeftX() * 0.5),
-            () -> (-P1Controller.getRightX() * 0.75)));
+    P1Controller.rightBumper()
+        .whileTrue(
+            DriveCommands.joystickDrive(
+                m_drive,
+                () -> (-P1Controller.getLeftY() * 0.5),
+                () -> (-P1Controller.getLeftX() * 0.5),
+                () -> (-P1Controller.getRightX() * 0.75)));
 
-    
     // Lock to 0° when A button is held
     P1Controller.a()
         .whileTrue(
@@ -249,7 +249,6 @@ public class RobotContainer {
                             new Pose2d(m_drive.getPose().getTranslation(), Rotation2d.kZero)),
                     m_drive)
                 .ignoringDisable(true));
-
 
     // Operator Controls
     // ----------------------------------------------------------------------------------------------------------
@@ -277,7 +276,7 @@ public class RobotContainer {
     // Intake
     P2Controller.povDown().whileTrue(Commands.run(() -> m_intake.setIntakeDOWN()));
     P2Controller.povUp().whileTrue(Commands.run(() -> m_intake.setIntakeHOME()));
- 
+
     P2Controller.leftBumper()
         .whileTrue(
             Commands.run(
